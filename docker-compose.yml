@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: reviewbridge_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: reviewbridge
+      POSTGRES_USER: reviewbridge
+      POSTGRES_PASSWORD: reviewbridge
+    ports:
+      - "55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reviewbridge -d reviewbridge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: reviewbridge_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgres://reviewbridge:reviewbridge@postgres:5432/reviewbridge
+      JWT_SECRET: change-me-in-production
+      ADMIN_EMAIL: admin@reviewbridge.local
+      ADMIN_PASSWORD: admin12345
+      PUBLIC_REVIEW_URL: https://www.google.com/search?q=Review
+      CLIENT_REVIEW_URL: http://localhost:5175/review
+      FRONTEND_ORIGIN: http://localhost:5175
+    ports:
+      - "4000:4000"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: reviewbridge_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      VITE_API_URL: http://localhost:4000/api
+    ports:
+      - "5175:5175"
+
+volumes:
+  postgres_data:
