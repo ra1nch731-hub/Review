@@ -31,7 +31,7 @@ services:
       JWT_SECRET: change-me-in-production
       ADMIN_EMAIL: admin@reviewbridge.local
       ADMIN_PASSWORD: admin12345
-      PUBLIC_REVIEW_URL: https://www.google.com/search?q=Review
+      FOLLOW_UP_URL: https://www.google.com/search?q=Review
       CLIENT_REVIEW_URL: http://localhost:5175/review
       FRONTEND_ORIGIN: http://localhost:5175
     ports:

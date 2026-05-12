@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --bg: #eef1ee;
+  --bg: #fff6ea;
   --panel: #fffdf8;
-  --ink: #252a27;
-  --muted: #69716b;
-  --line: #d8ded7;
-  --green: #2d6f63;
-  --green-dark: #214d45;
-  --gold: #d29a2d;
-  --coral: #b85f45;
-  --blue: #385f7e;
-  --paper: #f7f4ee;
-  --charcoal: #202a2a;
-  --shadow: 0 18px 36px rgba(35, 42, 39, 0.13);
+  --ink: #2c2722;
+  --muted: #746a5f;
+  --line: #eadccb;
+  --green: #6f8b69;
+  --green-dark: #4f6f4b;
+  --gold: #d79b34;
+  --coral: #c97255;
+  --blue: #6f8ea8;
+  --paper: #fff9f0;
+  --charcoal: #46392f;
+  --shadow: 0 18px 38px rgba(101, 72, 42, 0.12);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -28,7 +28,10 @@ body {
 }
 
 body::before {
-  background: linear-gradient(90deg, rgba(32, 42, 42, 0.055), transparent 38%, rgba(184, 95, 69, 0.06));
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255, 219, 174, 0.55), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(255, 235, 205, 0.7), transparent 26%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 40%);
   content: "";
   inset: 0;
   pointer-events: none;
@@ -58,7 +61,7 @@ a {
 
 .topbar {
   align-items: center;
-  background: rgba(255, 253, 248, 0.96);
+  background: rgba(255, 251, 244, 0.96);
   border-bottom: 1px solid var(--line);
   display: flex;
   gap: 24px;
@@ -87,7 +90,7 @@ a {
 
 .brand-mark {
   align-items: center;
-  background: var(--charcoal);
+  background: var(--coral);
   border-radius: 8px;
   color: white;
   display: inline-flex;
@@ -113,7 +116,7 @@ a {
 .nav-links a,
 .icon-button,
 .secondary-button {
-  background: #f8f5ee;
+  background: #fffaf2;
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -157,12 +160,12 @@ a {
 }
 
 .review-kiosk {
-  background: var(--panel);
-  border: 1px solid #d7ddd6;
+  background: #fffaf3;
+  border: 1px solid #ead7c0;
   border-radius: 8px;
   box-shadow: var(--shadow);
   display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
+  grid-template-columns: 340px minmax(0, 1fr);
   margin: 0 auto;
   max-width: 1040px;
   overflow: hidden;
@@ -189,43 +192,57 @@ a {
 
 .review-hero {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
-    var(--charcoal);
-  color: #f7f4ee;
+    linear-gradient(160deg, rgba(255, 248, 235, 0.96), rgba(255, 225, 196, 0.9)),
+    #ffe7cc;
+  color: var(--ink);
   min-height: 100%;
-  padding: 34px;
+  padding: 32px;
+  position: relative;
+}
+
+.review-hero::after {
+  background: rgba(201, 114, 85, 0.16);
+  border-radius: 999px;
+  content: "";
+  height: 86px;
+  position: absolute;
+  right: 28px;
+  top: 30px;
+  width: 86px;
 }
 
 .review-hero .eyebrow {
-  color: #e0a564;
+  color: var(--coral);
 }
 
 .review-hero h1 {
-  font-size: 42px;
+  font-size: 38px;
   line-height: 1.04;
-  margin-top: 66px;
+  margin-top: 78px;
 }
 
 .review-hero p {
-  color: #cdd6d0;
+  color: #6d5d51;
   font-size: 17px;
 }
 
 .review-note {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.54);
+  border: 1px solid rgba(215, 155, 52, 0.22);
+  border-radius: 8px;
   display: grid;
   gap: 6px;
   margin-top: 42px;
-  padding-top: 18px;
+  padding: 16px;
 }
 
 .review-note strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 22px;
 }
 
 .review-note span {
-  color: #c2cbc6;
+  color: var(--muted);
 }
 
 .eyebrow {
@@ -257,20 +274,23 @@ a {
 }
 
 .review-panel {
+  background: #fffdf9;
   border: 0;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid #efd9c2;
   border-radius: 0;
   box-shadow: none;
-  padding: 34px 38px;
+  padding: 30px 36px 34px;
 }
 
 .panel-caption {
   align-items: center;
-  border-bottom: 1px solid var(--line);
+  background: #fff7ec;
+  border: 1px solid #edd8c1;
+  border-radius: 8px;
   display: flex;
   justify-content: space-between;
-  margin: -6px 0 4px;
-  padding-bottom: 16px;
+  margin: -2px 0 4px;
+  padding: 12px 14px;
 }
 
 .panel-caption span {
@@ -281,8 +301,8 @@ a {
 }
 
 .panel-caption strong {
-  background: #e9f0ed;
-  border: 1px solid #c9d8d3;
+  background: #f3eadc;
+  border: 1px solid #dfc7aa;
   border-radius: 999px;
   color: var(--green-dark);
   font-size: 13px;
@@ -308,8 +328,8 @@ label {
 
 .star-button {
   align-items: center;
-  background: #f2eadf;
-  border: 1px solid #e3d7c9;
+  background: #fff5e7;
+  border: 1px solid #ead7c0;
   border-radius: 8px;
   color: #9b9288;
   cursor: pointer;
@@ -334,7 +354,7 @@ label {
 input,
 textarea,
 select {
-  background: #ffffff;
+  background: #fffaf4;
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -366,12 +386,12 @@ select:focus {
 }
 
 .primary-button {
-  background: var(--charcoal);
+  background: #7a6f4f;
   color: white;
 }
 
 .primary-button:hover:not(:disabled) {
-  background: #101716;
+  background: #675d42;
   transform: translateY(-1px);
 }
 
@@ -416,7 +436,7 @@ select:focus {
 }
 
 .reaction-box.good {
-  background: #e7f1ec;
+  background: #edf4e7;
   color: var(--green-dark);
 }
 
@@ -426,8 +446,8 @@ select:focus {
 }
 
 .success-panel {
-  background: #e8f0f4;
-  border: 1px solid #c7dbe5;
+  background: #fff4df;
+  border: 1px solid #efd6a8;
 }
 
 .success-panel h2 {
@@ -664,12 +684,12 @@ select:focus {
   }
 
   .review-hero {
-    padding: 26px;
+    padding: 24px;
   }
 
   .review-hero h1 {
     font-size: 36px;
-    margin-top: 24px;
+    margin-top: 44px;
   }
 
   .review-panel {

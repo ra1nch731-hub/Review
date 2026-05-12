@@ -45,7 +45,7 @@ export default function QrPage() {
             {links?.reviewUrl ? <QRCodeSVG value={links.reviewUrl} size={220} /> : <span>QR</span>}
           </div>
           <strong>Сканируйте QR-код</strong>
-          <p>Код ведет на публичную страницу оценки клиента.</p>
+          <p>Код ведет на страницу оценки клиента.</p>
         </div>
 
         <div className="link-panel">

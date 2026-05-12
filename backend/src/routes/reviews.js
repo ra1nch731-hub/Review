@@ -36,8 +36,8 @@ reviewsRouter.post('/', async (req, res, next) => {
       nextAction:
         normalizedRating >= 4
           ? {
-              type: 'public_review',
-              url: process.env.PUBLIC_REVIEW_URL || 'https://www.google.com'
+              type: 'follow_up',
+              url: process.env.FOLLOW_UP_URL || 'https://www.google.com'
             }
           : {
               type: 'private_follow_up'
@@ -104,7 +104,7 @@ reviewsRouter.get('/stats', requireAuth, async (_req, res, next) => {
 reviewsRouter.get('/collection-link', requireAuth, (_req, res) => {
   res.json({
     reviewUrl: process.env.CLIENT_REVIEW_URL || 'http://localhost:5173/review',
-    publicReviewUrl: process.env.PUBLIC_REVIEW_URL || 'https://www.google.com'
+    followUpUrl: process.env.FOLLOW_UP_URL || 'https://www.google.com'
   });
 });
 

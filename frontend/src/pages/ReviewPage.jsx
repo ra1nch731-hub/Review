@@ -44,8 +44,8 @@ export default function ReviewPage() {
           <span className="eyebrow">Review</span>
           <h1>Как прошел ваш визит?</h1>
           <p>
-            Оставьте короткую оценку. Хорошие отзывы отправим на публичную площадку, а проблемы
-            передадим команде.
+            Оставьте короткую оценку. Если все понравилось, мы просто поблагодарим вас. Если
+            что-то пошло не так, комментарий поможет команде быстро разобраться.
           </p>
           <div className="review-note">
             <strong>1 минута</strong>
@@ -71,7 +71,7 @@ export default function ReviewPage() {
               <Sparkles size={22} />
               <div>
                 <strong>Спасибо за высокую оценку!</strong>
-                <p>После отправки мы предложим оставить публичный отзыв.</p>
+                <p>После отправки мы покажем короткое сообщение с благодарностью.</p>
               </div>
             </div>
           )}
@@ -123,13 +123,13 @@ export default function ReviewPage() {
             {loading ? 'Отправляем...' : 'Отправить отзыв'}
           </button>
 
-          {result?.type === 'public_review' && (
+          {result?.type === 'follow_up' && (
             <div className="success-panel">
               <h2>Отзыв сохранен</h2>
-              <p>Будем благодарны, если вы поделитесь впечатлением публично.</p>
+              <p>Спасибо, что поделились впечатлением. Это помогает нам становиться лучше.</p>
               <a className="secondary-button" href={result.url} target="_blank" rel="noreferrer">
                 <ExternalLink size={18} />
-                Оставить публичный отзыв
+                Продолжить
               </a>
             </div>
           )}

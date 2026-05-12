@@ -1,6 +1,6 @@
 # Review
 
-Review is a fullstack MVP for collecting customer feedback through a QR code. Customers leave a rating, happy customers are routed to a public review page, and low ratings stay inside the admin panel so the business can react quickly.
+Review is a fullstack MVP for collecting customer feedback through a QR code. Customers leave a rating, and low ratings stay inside the admin panel so the business can react quickly.
 
 ## Stack
 
@@ -12,9 +12,9 @@ Review is a fullstack MVP for collecting customer feedback through a QR code. Cu
 
 ## Features
 
-- Public review form with 1-5 star rating, optional customer name, and comment
+- Customer feedback form with 1-5 star rating, optional customer name, and comment
 - Smart post-submit flow:
-  - 4-5 stars: prompt to leave a public review
+  - 4-5 stars: show a short thank-you follow-up
   - 1-3 stars: ask for more details privately
 - Admin panel with login, review list, rating filters, average rating, total reviews, and rating statistics
 - QR collection page with a generated QR code and shareable review link
@@ -47,7 +47,7 @@ DATABASE_URL=postgres://reviewbridge:reviewbridge@localhost:55432/reviewbridge
 JWT_SECRET=change-me-in-production
 ADMIN_EMAIL=admin@reviewbridge.local
 ADMIN_PASSWORD=admin12345
-PUBLIC_REVIEW_URL=https://www.google.com/search?q=Review
+FOLLOW_UP_URL=https://www.google.com/search?q=Review
 CLIENT_REVIEW_URL=http://localhost:5175/review
 FRONTEND_ORIGIN=http://localhost:5175
 ```
