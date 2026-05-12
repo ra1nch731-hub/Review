@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --bg: #f6f7f5;
+  --bg: #f5f6f7;
   --panel: #ffffff;
-  --ink: #202421;
-  --muted: #68716b;
-  --line: #dce2de;
-  --green: #2f6f5e;
-  --green-dark: #245748;
+  --ink: #1f2328;
+  --muted: #69707a;
+  --line: #dce1e7;
+  --green: #2f3b4a;
+  --green-dark: #17212f;
   --gold: #c4912f;
-  --coral: #9b5f4c;
-  --blue: #466b82;
-  --paper: #fafbf9;
-  --charcoal: #202421;
-  --shadow: 0 12px 28px rgba(24, 31, 27, 0.08);
+  --coral: #5b6472;
+  --blue: #344861;
+  --paper: #fafbfc;
+  --charcoal: #17212f;
+  --shadow: 0 12px 28px rgba(23, 33, 47, 0.09);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -28,7 +28,7 @@ body {
 }
 
 body::before {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), transparent 280px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), transparent 280px);
   content: "";
   inset: 0;
   pointer-events: none;
@@ -127,7 +127,7 @@ a {
 .nav-links a:hover,
 .icon-button:hover,
 .secondary-button:hover {
-  border-color: #aebbb4;
+  border-color: #9da8b5;
   transform: translateY(-1px);
 }
 
@@ -188,7 +188,7 @@ a {
 }
 
 .review-hero {
-  background: #f2f5f2;
+  background: #f1f3f5;
   color: var(--ink);
   min-height: 100%;
   padding: 32px;
@@ -200,7 +200,7 @@ a {
 }
 
 .review-hero .eyebrow {
-  color: var(--green-dark);
+  color: var(--blue);
 }
 
 .review-hero h1 {
@@ -290,10 +290,10 @@ a {
 }
 
 .panel-caption strong {
-  background: #eef4f1;
-  border: 1px solid #cfddd6;
+  background: #eef1f5;
+  border: 1px solid #ccd4dd;
   border-radius: 999px;
-  color: var(--green-dark);
+  color: var(--charcoal);
   font-size: 13px;
   padding: 7px 10px;
 }
@@ -317,7 +317,7 @@ label {
 
 .star-button {
   align-items: center;
-  background: #f4f6f4;
+  background: #f4f6f8;
   border: 1px solid var(--line);
   border-radius: 8px;
   color: #9b9288;
@@ -356,7 +356,7 @@ input:focus,
 textarea:focus,
 select:focus {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(47, 113, 102, 0.14);
+  box-shadow: 0 0 0 3px rgba(47, 59, 74, 0.14);
 }
 
 .primary-button,
@@ -380,7 +380,7 @@ select:focus {
 }
 
 .primary-button:hover:not(:disabled) {
-  background: #1d4438;
+  background: #0f1722;
   transform: translateY(-1px);
 }
 
@@ -425,8 +425,8 @@ select:focus {
 }
 
 .reaction-box.good {
-  background: #edf4e7;
-  color: var(--green-dark);
+  background: #eef2f6;
+  color: var(--charcoal);
 }
 
 .reaction-box.attention {
@@ -435,8 +435,8 @@ select:focus {
 }
 
 .success-panel {
-  background: #f2f7f4;
-  border: 1px solid #d3e2d9;
+  background: #f1f4f7;
+  border: 1px solid #d4dde6;
 }
 
 .success-panel h2 {
