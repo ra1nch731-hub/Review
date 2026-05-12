@@ -10,18 +10,6 @@
 - Auth: JWT
 - Docker Compose
 
-## Запуск через Docker
-
-```bash
-docker compose -p reviewbridge up -d --build
-```
-
-После запуска:
-
-- сайт: http://localhost:5175
-- API: http://localhost:4000/api/health
-- PostgreSQL: `localhost:55432`
-
 ## Админ
 
 ```text
