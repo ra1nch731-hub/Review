@@ -39,92 +39,109 @@ export default function ReviewPage() {
 
   return (
     <section className={`review-screen ${mood}`}>
-      <div className="review-hero">
-        <span className="eyebrow">Review</span>
-        <h1>Как прошел ваш визит?</h1>
-        <p>Оценка займет меньше минуты и поможет нам улучшить сервис.</p>
+      <div className="review-kiosk">
+        <aside className="review-hero">
+          <span className="eyebrow">Review</span>
+          <h1>Как прошел ваш визит?</h1>
+          <p>
+            Оставьте короткую оценку. Хорошие отзывы отправим на публичную площадку, а проблемы
+            передадим команде.
+          </p>
+          <div className="review-note">
+            <strong>1 минута</strong>
+            <span>Без регистрации и лишних вопросов</span>
+          </div>
+        </aside>
+
+        <form className="review-panel" onSubmit={handleSubmit}>
+          <div className="panel-caption">
+            <span>Форма клиента</span>
+            <strong>{rating ? `${rating}/5` : 'Оценка не выбрана'}</strong>
+          </div>
+
+          <ErrorBanner message={error} />
+
+          <div className="rating-section">
+            <span>Выберите оценку</span>
+            <RatingPicker value={rating} onChange={setRating} />
+          </div>
+
+          {rating >= 4 && (
+            <div className="reaction-box good">
+              <Sparkles size={22} />
+              <div>
+                <strong>Спасибо за высокую оценку!</strong>
+                <p>После отправки мы предложим оставить публичный отзыв.</p>
+              </div>
+            </div>
+          )}
+
+          {rating > 0 && rating <= 3 && (
+            <div className="reaction-box attention">
+              <div>
+                <strong>Расскажите, что не понравилось</strong>
+                <p>Комментарий останется внутри системы, чтобы команда могла решить проблему.</p>
+              </div>
+            </div>
+          )}
+
+          <div className="form-grid">
+            <label>
+              Имя
+              <input
+                value={customerName}
+                onChange={(event) => setCustomerName(event.target.value)}
+                placeholder="Можно не указывать"
+              />
+            </label>
+
+            <label>
+              Комментарий
+              <textarea
+                value={comment}
+                onChange={(event) => setComment(event.target.value)}
+                placeholder="Что особенно запомнилось?"
+                rows={4}
+              />
+            </label>
+          </div>
+
+          {rating > 0 && rating <= 3 && (
+            <label>
+              Что нужно исправить?
+              <textarea
+                value={privateComment}
+                onChange={(event) => setPrivateComment(event.target.value)}
+                placeholder="Опишите ситуацию подробнее"
+                rows={4}
+              />
+            </label>
+          )}
+
+          <button className="primary-button" disabled={loading || !rating}>
+            <Send size={18} />
+            {loading ? 'Отправляем...' : 'Отправить отзыв'}
+          </button>
+
+          {result?.type === 'public_review' && (
+            <div className="success-panel">
+              <h2>Отзыв сохранен</h2>
+              <p>Будем благодарны, если вы поделитесь впечатлением публично.</p>
+              <a className="secondary-button" href={result.url} target="_blank" rel="noreferrer">
+                <ExternalLink size={18} />
+                Оставить публичный отзыв
+              </a>
+            </div>
+          )}
+
+          {result?.type === 'private_follow_up' && (
+            <div className="success-panel">
+              <h2>Спасибо, мы передали отзыв команде</h2>
+              <p>Ваш комментарий поможет быстрее найти и исправить проблему.</p>
+            </div>
+          )}
+        </form>
       </div>
-
-      <form className="review-panel" onSubmit={handleSubmit}>
-        <ErrorBanner message={error} />
-        <div className="rating-section">
-          <span>Ваша оценка</span>
-          <RatingPicker value={rating} onChange={setRating} />
-        </div>
-
-        {rating >= 4 && (
-          <div className="reaction-box good">
-            <Sparkles size={22} />
-            <div>
-              <strong>Спасибо за высокую оценку!</strong>
-              <p>После отправки мы предложим оставить публичный отзыв.</p>
-            </div>
-          </div>
-        )}
-
-        {rating > 0 && rating <= 3 && (
-          <div className="reaction-box attention">
-            <div>
-              <strong>Расскажите, что не понравилось</strong>
-              <p>Комментарий останется внутри системы, чтобы команда могла решить проблему.</p>
-            </div>
-          </div>
-        )}
-
-        <label>
-          Имя
-          <input
-            value={customerName}
-            onChange={(event) => setCustomerName(event.target.value)}
-            placeholder="Можно не указывать"
-          />
-        </label>
-
-        <label>
-          Комментарий
-          <textarea
-            value={comment}
-            onChange={(event) => setComment(event.target.value)}
-            placeholder="Что особенно запомнилось?"
-            rows={4}
-          />
-        </label>
-
-        {rating > 0 && rating <= 3 && (
-          <label>
-            Что нужно исправить?
-            <textarea
-              value={privateComment}
-              onChange={(event) => setPrivateComment(event.target.value)}
-              placeholder="Опишите ситуацию подробнее"
-              rows={4}
-            />
-          </label>
-        )}
-
-        <button className="primary-button" disabled={loading || !rating}>
-          <Send size={18} />
-          {loading ? 'Отправляем...' : 'Отправить отзыв'}
-        </button>
-
-        {result?.type === 'public_review' && (
-          <div className="success-panel">
-            <h2>Отзыв сохранен</h2>
-            <p>Будем благодарны, если вы поделитесь впечатлением публично.</p>
-            <a className="secondary-button" href={result.url} target="_blank" rel="noreferrer">
-              <ExternalLink size={18} />
-              Оставить публичный отзыв
-            </a>
-          </div>
-        )}
-
-        {result?.type === 'private_follow_up' && (
-          <div className="success-panel">
-            <h2>Спасибо, мы передали отзыв команде</h2>
-            <p>Ваш комментарий поможет быстрее найти и исправить проблему.</p>
-          </div>
-        )}
-      </form>
     </section>
   );
 }
