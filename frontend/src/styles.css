@@ -1,16 +1,17 @@
 :root {
   color-scheme: light;
-  --bg: #f6f7f4;
-  --panel: #ffffff;
-  --ink: #17201c;
-  --muted: #66736d;
-  --line: #dce4df;
-  --green: #1d8a62;
-  --green-dark: #126c4c;
-  --gold: #e5a722;
-  --coral: #dc684c;
-  --blue: #2d6cdf;
-  --shadow: 0 18px 45px rgba(25, 38, 32, 0.11);
+  --bg: #f4f1eb;
+  --panel: #fffdf8;
+  --ink: #23201d;
+  --muted: #6f675d;
+  --line: #ded6c9;
+  --green: #2f7166;
+  --green-dark: #24594f;
+  --gold: #c7932f;
+  --coral: #b75b3f;
+  --blue: #315f89;
+  --paper: #fbf6ed;
+  --shadow: 0 14px 30px rgba(55, 44, 32, 0.12);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -21,11 +22,19 @@
 body {
   margin: 0;
   min-width: 320px;
-  background:
-    linear-gradient(135deg, rgba(29, 138, 98, 0.08), transparent 34%),
-    linear-gradient(315deg, rgba(220, 104, 76, 0.08), transparent 28%),
-    var(--bg);
+  background: var(--bg);
   color: var(--ink);
+}
+
+body::before {
+  background:
+    linear-gradient(rgba(35, 32, 29, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 32, 29, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
 }
 
 a {
@@ -40,18 +49,28 @@ select {
   font: inherit;
 }
 
+button,
+a {
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
 .app-shell {
   min-height: 100vh;
 }
 
 .topbar {
   align-items: center;
+  background: rgba(244, 241, 235, 0.94);
+  border-bottom: 1px solid var(--line);
   display: flex;
   gap: 24px;
   justify-content: space-between;
-  margin: 0 auto;
-  max-width: 1180px;
-  padding: 22px 24px;
+  margin: 0;
+  max-width: none;
+  padding: 16px max(24px, calc((100vw - 1180px) / 2 + 24px));
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .brand,
@@ -70,7 +89,7 @@ select {
 
 .brand-mark {
   align-items: center;
-  background: var(--ink);
+  background: var(--coral);
   border-radius: 8px;
   color: white;
   display: inline-flex;
@@ -96,7 +115,7 @@ select {
 .nav-links a,
 .icon-button,
 .secondary-button {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -104,7 +123,14 @@ select {
 
 .nav-links a {
   gap: 8px;
-  padding: 10px 12px;
+  padding: 9px 12px;
+}
+
+.nav-links a:hover,
+.icon-button:hover,
+.secondary-button:hover {
+  border-color: #bfae9d;
+  transform: translateY(-1px);
 }
 
 .main {
@@ -131,8 +157,8 @@ select {
 .auth-copy h1,
 .qr-copy h1,
 .dashboard-head h1 {
-  font-size: clamp(36px, 6vw, 68px);
-  line-height: 1.02;
+  font-size: clamp(34px, 5.2vw, 58px);
+  line-height: 1.04;
   margin: 10px 0 16px;
 }
 
@@ -146,7 +172,7 @@ select {
 }
 
 .eyebrow {
-  color: var(--green-dark);
+  color: var(--coral);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0;
@@ -159,8 +185,8 @@ select {
 .reviews-panel,
 .qr-card,
 .link-panel {
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(220, 228, 223, 0.9);
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: var(--shadow);
 }
@@ -170,7 +196,11 @@ select {
 .link-panel {
   display: grid;
   gap: 18px;
-  padding: 28px;
+  padding: 26px;
+}
+
+.review-panel {
+  border-top: 5px solid var(--green);
 }
 
 .rating-section {
@@ -192,10 +222,10 @@ label {
 
 .star-button {
   align-items: center;
-  background: #eef2ed;
-  border: 1px solid transparent;
+  background: #f2eadf;
+  border: 1px solid #e3d7c9;
   border-radius: 8px;
-  color: #a9b2ad;
+  color: #9b9288;
   cursor: pointer;
   display: inline-flex;
   height: 56px;
@@ -205,8 +235,8 @@ label {
 }
 
 .star-button.active {
-  background: #fff6da;
-  border-color: #f0c85c;
+  background: #fff0c9;
+  border-color: #d7a83d;
   color: var(--gold);
 }
 
@@ -218,7 +248,7 @@ label {
 input,
 textarea,
 select {
-  background: #fbfcfb;
+  background: #fffaf2;
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -231,7 +261,7 @@ input:focus,
 textarea:focus,
 select:focus {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(29, 138, 98, 0.13);
+  box-shadow: 0 0 0 3px rgba(47, 113, 102, 0.14);
 }
 
 .primary-button,
@@ -250,8 +280,13 @@ select:focus {
 }
 
 .primary-button {
-  background: var(--green);
+  background: #24594f;
   color: white;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #1d4b43;
+  transform: translateY(-1px);
 }
 
 .primary-button:disabled {
@@ -295,18 +330,18 @@ select:focus {
 }
 
 .reaction-box.good {
-  background: #edf9f3;
+  background: #e7f1ec;
   color: var(--green-dark);
 }
 
 .reaction-box.attention {
-  background: #fff2ed;
-  color: #a4412b;
+  background: #f9e8df;
+  color: #8f3f2c;
 }
 
 .success-panel {
-  background: #eef7ff;
-  border: 1px solid #c9e2ff;
+  background: #e8f0f4;
+  border: 1px solid #c7dbe5;
 }
 
 .success-panel h2 {
@@ -315,9 +350,9 @@ select:focus {
 
 .error-banner {
   align-items: center;
-  background: #fff0ed;
-  border: 1px solid #ffc8ba;
-  color: #9b341f;
+  background: #f9e6df;
+  border: 1px solid #e6b7a6;
+  color: #87351f;
   display: flex;
   gap: 10px;
 }
@@ -363,7 +398,7 @@ select:focus {
 }
 
 .stat-card {
-  background: var(--ink);
+  background: #2b2a27;
   border-radius: 8px;
   color: white;
   padding: 22px;
@@ -396,7 +431,7 @@ select:focus {
 
 .analytics-panel,
 .reviews-panel {
-  padding: 22px;
+  padding: 20px;
 }
 
 .panel-head {
@@ -422,7 +457,7 @@ select:focus {
 }
 
 .bar-track {
-  background: #edf1ee;
+  background: #ece2d5;
   border-radius: 999px;
   height: 12px;
   overflow: hidden;
@@ -434,7 +469,7 @@ select:focus {
 }
 
 .review-item {
-  background: #fbfcfb;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 16px;
@@ -460,8 +495,8 @@ select:focus {
 
 .empty-state {
   align-items: center;
-  background: #fbfcfb;
-  border: 1px dashed #cbd6d0;
+  background: var(--paper);
+  border: 1px dashed #c6b6a5;
   color: var(--muted);
   display: grid;
   justify-items: center;
@@ -488,7 +523,7 @@ select:focus {
 }
 
 .qr-frame {
-  background: white;
+  background: #fffaf2;
   border: 1px solid var(--line);
   border-radius: 8px;
   display: grid;
@@ -513,7 +548,7 @@ select:focus {
 
   .nav-links {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
     width: 100%;
   }
 
