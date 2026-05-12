@@ -44,8 +44,7 @@ export default function ReviewPage() {
           <span className="eyebrow">Review</span>
           <h1>Как прошел ваш визит?</h1>
           <p>
-            Оставьте короткую оценку. Если все понравилось, мы просто поблагодарим вас. Если
-            что-то пошло не так, комментарий поможет команде быстро разобраться.
+            Оставьте короткую оценку. Если что-то пошло не так, комментарий поможет команде быстро разобраться.
           </p>
           <div className="review-note">
             <strong>1 минута</strong>
@@ -55,7 +54,7 @@ export default function ReviewPage() {
 
         <form className="review-panel" onSubmit={handleSubmit}>
           <div className="panel-caption">
-            <span>Форма клиента</span>
+            <span>Оценка клиента</span>
             <strong>{rating ? `${rating}/5` : 'Оценка не выбрана'}</strong>
           </div>
 
@@ -71,7 +70,7 @@ export default function ReviewPage() {
               <Sparkles size={22} />
               <div>
                 <strong>Спасибо за высокую оценку!</strong>
-                <p>После отправки мы покажем короткое сообщение с благодарностью.</p>
+                <p>Расскажите, что вам больше всего понравилось.</p>
               </div>
             </div>
           )}
@@ -80,7 +79,7 @@ export default function ReviewPage() {
             <div className="reaction-box attention">
               <div>
                 <strong>Расскажите, что не понравилось</strong>
-                <p>Комментарий останется внутри системы, чтобы команда могла решить проблему.</p>
+                <p>Чтобы мы могли решить эту проблему.</p>
               </div>
             </div>
           )}
@@ -126,7 +125,7 @@ export default function ReviewPage() {
           {result?.type === 'follow_up' && (
             <div className="success-panel">
               <h2>Отзыв сохранен</h2>
-              <p>Спасибо, что поделились впечатлением. Это помогает нам становиться лучше.</p>
+              <p>Спасибо! Это помогает нам становиться лучше.</p>
               <a className="secondary-button" href={result.url} target="_blank" rel="noreferrer">
                 <ExternalLink size={18} />
                 Продолжить
